@@ -1,0 +1,49 @@
+{
+  "name": "East Asia Miller + DEM test (large bbox)",
+  "description": "Natural Earth admin-1 states/provinces — all European countries including Bosnia and Kosovo. Small admin-1 divisions dissolved into parent regions; small countries collapsed to one region.",
+  "geoJsonUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+  "bboxClip": {
+    "minLon": 95,
+    "maxLon": 150,
+    "minLat": 5,
+    "maxLat": 55
+  },
+  "excludeIds": [],
+  "projection": "+proj=mill",
+  "metersPerUnit": 8000,
+  "tilesPerRegion": 1,
+  "provinceSizing": {
+    "targetAreaKm2": 2500
+  },
+  "targetStateAreaKm2": 5140,
+  "regionNameField": "name",
+  "regionIdField": "adm1_code",
+  "defaultTerrainType": "plains",
+  "borderWidth": 0.25,
+  "seaData": {
+    "marineUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson",
+    "tileSizeMultiplier": 4
+  },
+  "cityVp": {
+    "populatedPlacesUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+    "outputFile": "./output/asia_mill_dem_test/wg_city_vp.js",
+    "capitalsOutputFile": "./output/asia_mill_dem_test/wg_city_capitals.js"
+  },
+  "outputDataVar": "WG_GEO",
+  "outputDataFile": "./output/asia_mill_dem_test/wg_geo_data.js",
+  "tilesDirName": "wg-tiles-asia-mill-dem-test",
+  "bordersDirName": "wg-borders-asia-mill-dem-test",
+  "assetsDir": "./output/asia_mill_dem_test/library/local",
+  "attributionsFile": "./output/asia_mill_dem_test/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Natural Earth admin-1 states/provinces — public domain — https://www.naturalearthdata.com/",
+  "demElevation": {
+    "source": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_bed_elev_gtif/ETOPO_2022_v1_60s_N90W180_bed.tif",
+    "verticalExaggeration": 25,
+    "epsDeg": 0.001,
+    "interiorGridSpacingUnits": 1.125,
+    "normalExaggeration": 1.5
+  },
+  "provinceBordersDirName": "wg-province-borders-asia-mill-dem-test",
+  "unmappedLandDirName": "wg-unmapped-asia-mill-dem-test"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Lofoten DEM bug repro (throwaway, not for production)",
+  "description": "Minimal scoped-bbox scenario for reproducing the DEM interior-hole/streak investigation's reported symptom on the specific archipelago geography (fjords, islands) it was observed on -- see the plan's Phase 1/2 DEM investigation. Small bbox keeps the build fast; no seaData/fillMissingCountries/admin0Countries/cityVp to avoid unrelated network fetches this repro doesn't need.",
+  "geoJsonUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+  "bboxClip": {
+    "minLon": 11.5,
+    "maxLon": 16.5,
+    "minLat": 66.8,
+    "maxLat": 69.2
+  },
+  "dissolveSmallRegions": {
+    "countryField": "iso_a2",
+    "groupByField": "region",
+    "microstateThresholdKm2": 3000,
+    "degenerateGroupMinShareOfArea": 0.7,
+    "excludeCountries": [],
+    "countryAreaKm2": {
+      "NO": 385207
+    }
+  },
+  "projection": "EPSG:3035",
+  "metersPerUnit": 8000,
+  "tilesPerRegion": 1,
+  "minPolygonAreaUnits": 0.5,
+  "provinceSizing": {
+    "targetAreaKm2": 2500
+  },
+  "targetStateAreaKm2": 5140,
+  "regionNameField": "name",
+  "regionIdField": "adm1_code",
+  "defaultTerrainType": "plains",
+  "expandM": 0.025,
+  "borderWidth": 0.25,
+  "maxBorderEdgeLengthUnits": 50,
+  "demElevation": {
+    "source": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_bed_elev_gtif/ETOPO_2022_v1_60s_N90W180_bed.tif",
+    "verticalExaggeration": 25,
+    "epsDeg": 0.001,
+    "interiorGridSpacingUnits": 1.125,
+    "normalExaggeration": 1.5
+  },
+  "seaData": {
+    "marineUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson",
+    "minSeaRegionAreaUnits": 8,
+    "tileSizeMultiplier": 4,
+    "coastalBufferKm": 16
+  },
+  "outputDataVar": "WG_GEO",
+  "outputDataFile": "./output/lofoten_dem_repro/wg_geo_data.js",
+  "tilesDirName": "wg-tiles-lofoten-repro",
+  "bordersDirName": "wg-borders-lofoten-repro",
+  "provinceBordersDirName": "wg-province-borders-lofoten-repro",
+  "unmappedLandDirName": "wg-unmapped-lofoten-repro",
+  "assetsDir": "./output/lofoten_dem_repro/library/local",
+  "attributionsFile": "./output/lofoten_dem_repro/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Natural Earth admin-1 states/provinces — public domain — https://www.naturalearthdata.com/"
+}

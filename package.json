@@ -1,0 +1,51 @@
+{
+  "name": "geo-tile-mapgen",
+  "version": "0.1.0-alpha",
+  "description": "Engine-agnostic GeoJSON → tile/border mesh build pipeline for grand-strategy maps",
+  "author": "westwardo5",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/westwardo5/geo-tile-mapgen.git"
+  },
+  "keywords": [
+    "geojson",
+    "geospatial",
+    "map-generation",
+    "voronoi",
+    "gltf",
+    "terrain"
+  ],
+  "type": "commonjs",
+  "main": "build_geo_tiles.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "files": [
+    "build_geo_tiles.js",
+    "lib/",
+    "scenarios/",
+    "country_colors/",
+    "country_colors.json",
+    "README.md",
+    "CHANGELOG.md",
+    "Limitations.md",
+    "docs/",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build_geo_tiles.js scenarios/nyc_community.json",
+    "build:colors": "node country_colors/build_country_colors.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "earcut": "^3.0.0",
+    "epsg": "^0.5.0",
+    "flag-icons": "^7.5.0",
+    "geotiff": "^3.0.5",
+    "poly2tri": "^1.5.0",
+    "polygon-clipping": "^0.15.7",
+    "proj4": "^2.15.0",
+    "sharp": "^0.35.6"
+  }
+}

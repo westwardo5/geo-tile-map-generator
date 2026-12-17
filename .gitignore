@@ -1,0 +1,12 @@
+/node_modules/
+/output/
+
+# Large local DEM raster(s) for the demElevation feature -- downloaded once, never meant to be committed.
+/data/
+
+# Local development wiring; never meant to ship with this package.
+/.mcp.json
+/.claude/
+
+# Disposable local scratch space (test scenario outputs/logs) -- never meant to be committed.
+/scratch_out/

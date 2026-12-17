@@ -1,0 +1,117 @@
+{
+  "name": "Europe NE Admin-1 2026",
+  "description": "Natural Earth admin-1 states/provinces — all European countries including Bosnia and Kosovo. Small admin-1 divisions dissolved into parent regions; small countries collapsed to one region.",
+
+  "geoJsonUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+
+  "bboxClip": { "minLon": -25, "maxLon": 42, "minLat": 28, "maxLat": 72 },
+
+  "excludeIds": ["PRT-735", "PRT-736", "ESP-5842", "ESP-5829", "GRL-2739", "GRL-2742"],
+
+  "meshClipBounds": { "minX": -45, "maxX": 525, "minZ": -75, "maxZ": 545 },
+
+  "dissolveSmallRegions": {
+    "countryField": "iso_a2",
+    "groupByField": "region",
+    "microstateThresholdKm2": 3000,
+    "degenerateGroupMinShareOfArea": 0.7,
+    "excludeCountries": [
+      "TR", "GL", "FO",
+      "RU", "BY", "UA", "MD", "GE", "AM", "AZ", "KZ",
+      "SY", "IQ", "IR", "SA", "JO", "LB", "IL", "PS",
+      "DZ", "TN", "LY", "EG", "MA",
+      "JE", "GG", "IM", "AX", "-99", "-1", "US"
+    ],
+    "countryAreaKm2": {
+      "FR": 551695, "DE": 357114, "IT": 301340, "GB": 242495,
+      "ES": 505990, "PL": 312696, "SE": 450295, "NO": 385207,
+      "FI": 338145, "RO": 238397, "BG": 110879, "GR": 131957,
+      "HU":  93028, "PT":  92212, "CZ":  78867, "RS":  77474,
+      "IE":  70273, "LV":  64589, "LT":  65300, "HR":  56594,
+      "BA":  51197, "SK":  49035, "CH":  41285, "DK":  42924,
+      "NL":  41543, "AT":  83871, "EE":  45228, "BE":  30528,
+      "SI":  20273, "AL":  28748, "MK":  25713, "ME":  13812,
+      "XK":  10908, "LU":   2586, "MT":    316, "CY":   9251,
+      "LI":    160, "AD":    468, "MC":      2, "SM":     61,
+      "VA":      0, "GI":      7, "IS": 103000
+    }
+  },
+
+  "projection": "EPSG:3035",
+  "metersPerUnit": 8000,
+
+  "tilesPerRegion": 1,
+  "minPolygonAreaUnits": 0.5,
+
+  "provinceSizing": { "targetAreaKm2": 2500 },
+  "targetStateAreaKm2": 5140,
+
+  "regionNameField": "name",
+  "regionIdField":   "adm1_code",
+
+  "defaultTerrainType": "plains",
+
+  "terrainRules": [
+    { "boroField": "iso_a2", "boroExact": "SE", "terrainType": "forest" },
+    { "boroField": "iso_a2", "boroExact": "FI", "terrainType": "forest" },
+    { "boroField": "iso_a2", "boroExact": "NO", "terrainType": "forest" },
+    { "boroField": "iso_a2", "boroExact": "EE", "terrainType": "forest" },
+    { "boroField": "iso_a2", "boroExact": "LV", "terrainType": "forest" },
+    { "boroField": "iso_a2", "boroExact": "LT", "terrainType": "forest" },
+    { "boroField": "iso_a2", "boroExact": "AT", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "GR", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "SI", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "HR", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "BA", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "ME", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "MK", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "AL", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "XK", "terrainType": "hills"  },
+    { "boroField": "iso_a2", "boroExact": "RS", "terrainType": "hills"  },
+    { "boroField": "adm1_code", "boroExact": "IT-21", "terrainType": "hills" },
+    { "boroField": "adm1_code", "boroExact": "IT-23", "terrainType": "hills" },
+    { "boroField": "adm1_code", "boroExact": "IT-25", "terrainType": "hills" },
+    { "boroField": "adm1_code", "boroExact": "IT-32", "terrainType": "hills" },
+    { "boroField": "adm1_code", "boroExact": "IT-34", "terrainType": "hills" },
+    { "boroField": "adm1_code", "boroExact": "IT-36", "terrainType": "hills" },
+    { "boroField": "adm1_code", "boroExact": "IT-42", "terrainType": "hills" }
+  ],
+
+  "expandM": 0.025,
+  "borderWidth": 0.25,
+  "maxBorderEdgeLengthUnits": 50,
+
+  "seaData": {
+    "marineUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson",
+    "minSeaRegionAreaUnits": 8,
+    "tileSizeMultiplier": 4
+  },
+
+  "fillMissingCountries": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "isoCodes": ["MC", "LI", "SM", "VA"]
+  },
+
+  "admin0Countries": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "overrides": {},
+    "stateMode": { "default": "subdivide", "perCountry": {} }
+  },
+
+  "cityVp": {
+    "populatedPlacesUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+    "outputFile": "./output/europe_ne_admin1/wg_city_vp.js",
+    "capitalsOutputFile": "./output/europe_ne_admin1/wg_city_capitals.js"
+  },
+
+  "outputDataVar":  "WG_GEO",
+  "outputDataFile": "./output/europe_ne_admin1/wg_geo_data.js",
+
+  "tilesDirName":   "wg-tiles-europe-sea-v2",
+  "bordersDirName": "wg-borders-europe-sea-v2",
+
+  "assetsDir": "./output/europe_ne_admin1/library/local",
+  "attributionsFile": "./output/europe_ne_admin1/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Natural Earth admin-1 states/provinces — public domain — https://www.naturalearthdata.com/"
+}

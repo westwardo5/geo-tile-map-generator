@@ -1,0 +1,55 @@
+{
+  "name": "Europe NUTS 1 Regions 2026",
+  "description": "Eurostat NUTS 2021 Level 1 — EU27 + UK + Norway + Iceland + Liechtenstein. Overseas territories excluded. Each NUTS 1 region subdivided into 5 Voronoi sub-tiles.",
+
+  "geoJsonUrl": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_03M_2021_4326_LEVL_1.geojson",
+
+  "excludeIds": ["FRY", "ES7", "PT2", "PT3", "IS0", "FO0"],
+
+  "bboxClip": { "minLon": -15, "maxLon": 45, "minLat": 34, "maxLat": 72 },
+
+  "projection": "EPSG:3035",
+  "metersPerUnit": 8000,
+
+  "tilesPerRegion": 5,
+  "minPolygonAreaUnits": 4.0,
+
+  "regionNameField": "NAME_LATN",
+  "regionIdField":   "NUTS_ID",
+
+  "defaultTerrainType": "plains",
+
+  "terrainRules": [
+    { "boroField": "CNTR_CODE", "boroExact": "SE", "terrainType": "forest" },
+    { "boroField": "CNTR_CODE", "boroExact": "FI", "terrainType": "forest" },
+    { "boroField": "CNTR_CODE", "boroExact": "NO", "terrainType": "forest" },
+    { "boroField": "CNTR_CODE", "boroExact": "EE", "terrainType": "forest" },
+    { "boroField": "CNTR_CODE", "boroExact": "LV", "terrainType": "forest" },
+    { "boroField": "CNTR_CODE", "boroExact": "LT", "terrainType": "forest" },
+    { "boroField": "CNTR_CODE", "boroExact": "AT", "terrainType": "hills" },
+    { "boroField": "CNTR_CODE", "boroExact": "EL", "terrainType": "hills" },
+    { "boroField": "CNTR_CODE", "boroExact": "SI", "terrainType": "hills" },
+    { "boroField": "CNTR_CODE", "boroExact": "HR", "terrainType": "hills" },
+    { "boroField": "CNTR_CODE", "boroExact": "IS", "terrainType": "hills" },
+    { "boroField": "NUTS_ID",   "boroExact": "DE2",  "terrainType": "hills" },
+    { "boroField": "NUTS_ID",   "boroExact": "UKM",  "terrainType": "hills" },
+    { "boroField": "NUTS_ID",   "boroPrefix": "ITC", "terrainType": "hills" },
+    { "boroField": "NUTS_ID",   "boroPrefix": "ITH", "terrainType": "hills" },
+    { "boroField": "NUTS_ID",   "boroExact": "ES5",  "terrainType": "hills" },
+    { "boroField": "CNTR_CODE", "boroExact": "TR",  "terrainType": "hills" }
+  ],
+
+  "expandM": 0.025,
+  "borderWidth": 0.25,
+
+  "outputDataVar":  "WG_GEO",
+  "outputDataFile": "./output/europe_nuts1/wg_geo_data.js",
+
+  "tilesDirName":   "wg-tiles-nuts1",
+  "bordersDirName": "wg-borders-nuts1",
+
+  "assetsDir": "./output/europe_nuts1/library/local",
+  "attributionsFile": "./output/europe_nuts1/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Eurostat NUTS 2021 Level 1 boundaries — © EuroGeographics for the administrative boundaries — https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics"
+}

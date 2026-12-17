@@ -1,0 +1,117 @@
+{
+  "name": "Europe NE Admin-1 2026 (terrain-classification full-scale test — throwaway, not for production)",
+  "description": "Copy of europe_ne_admin1_dem_test.json with config.terrainClassification added (alongside demElevation, to also exercise the shared-bbox reuse code path), for measuring real full-Europe build time after the WorldCover overview-read redesign (was point-level reads, extrapolated to 30-45 minutes; target <5 minutes). Writes to output/terrain_class_full_test/.",
+  "geoJsonUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+  "bboxClip": {
+    "minLon": -25,
+    "maxLon": 42,
+    "minLat": 28,
+    "maxLat": 72
+  },
+  "excludeIds": [
+    "PRT-735",
+    "PRT-736",
+    "ESP-5842",
+    "ESP-5829",
+    "GRL-2739",
+    "GRL-2742"
+  ],
+  "meshClipBounds": {
+    "minX": -45,
+    "maxX": 525,
+    "minZ": -75,
+    "maxZ": 545
+  },
+  "dissolveSmallRegions": {
+    "countryField": "iso_a2",
+    "groupByField": "region",
+    "microstateThresholdKm2": 3000,
+    "degenerateGroupMinShareOfArea": 0.7,
+    "excludeCountries": [
+      "TR", "GL", "FO", "RU", "BY", "UA", "MD", "GE", "AM", "AZ", "KZ", "SY", "IQ", "IR",
+      "SA", "JO", "LB", "IL", "PS", "DZ", "TN", "LY", "EG", "MA", "JE", "GG", "IM", "AX",
+      "-99", "-1", "US"
+    ],
+    "countryAreaKm2": {
+      "FR": 551695, "DE": 357114, "IT": 301340, "GB": 242495, "ES": 505990, "PL": 312696,
+      "SE": 450295, "NO": 385207, "FI": 338145, "RO": 238397, "BG": 110879, "GR": 131957,
+      "HU": 93028, "PT": 92212, "CZ": 78867, "RS": 77474, "IE": 70273, "LV": 64589,
+      "LT": 65300, "HR": 56594, "BA": 51197, "SK": 49035, "CH": 41285, "DK": 42924,
+      "NL": 41543, "AT": 83871, "EE": 45228, "BE": 30528, "SI": 20273, "AL": 28748,
+      "MK": 25713, "ME": 13812, "XK": 10908, "LU": 2586, "MT": 316, "CY": 9251, "LI": 160,
+      "AD": 468, "MC": 2, "SM": 61, "VA": 0, "GI": 7, "IS": 103000
+    }
+  },
+  "projection": "EPSG:3035",
+  "metersPerUnit": 8000,
+  "tilesPerRegion": 1,
+  "minPolygonAreaUnits": 0.5,
+  "provinceSizing": {
+    "targetAreaKm2": 2500
+  },
+  "targetStateAreaKm2": 5140,
+  "regionNameField": "name",
+  "regionIdField": "adm1_code",
+  "defaultTerrainType": "plains",
+  "terrainRules": [
+    { "boroField": "iso_a2", "boroExact": "AT", "terrainType": "hills" }
+  ],
+  "terrainClassification": {
+    "elevationSource": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_bed_elev_gtif/ETOPO_2022_v1_60s_N90W180_bed.tif",
+    "worldCoverBaseUrl": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+    "worldCoverOverviewTargetMetersPerPx": 300,
+    "gridSpacingUnits": 2.0,
+    "epsDeg": 0.001,
+    "jungleLatDeg": 23.5,
+    "thresholds": {
+      "urbanBuiltUpFrac": 0.6,
+      "urbanPopulationFloor": 50000,
+      "mountainElevM": 1500,
+      "mountainReliefM": 400,
+      "marshWetlandFrac": 0.55,
+      "forestTreeCoverFrac": 0.6,
+      "desertBareFrac": 0.6,
+      "hillsReliefM": 100,
+      "hillsElevM": 300
+    }
+  },
+  "expandM": 0.025,
+  "borderWidth": 0.25,
+  "maxBorderEdgeLengthUnits": 50,
+  "seaData": {
+    "marineUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson",
+    "minSeaRegionAreaUnits": 8,
+    "tileSizeMultiplier": 4
+  },
+  "fillMissingCountries": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "isoCodes": ["MC", "LI", "SM", "VA"]
+  },
+  "admin0Countries": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "overrides": {},
+    "stateMode": { "default": "subdivide", "perCountry": {} }
+  },
+  "cityVp": {
+    "populatedPlacesUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+    "outputFile": "./output/terrain_class_full_test/wg_city_vp.js",
+    "capitalsOutputFile": "./output/terrain_class_full_test/wg_city_capitals.js"
+  },
+  "demElevation": {
+    "source": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_bed_elev_gtif/ETOPO_2022_v1_60s_N90W180_bed.tif",
+    "verticalExaggeration": 25,
+    "epsDeg": 0.001,
+    "interiorGridSpacingUnits": 1.125,
+    "normalExaggeration": 1.5
+  },
+  "outputDataVar": "WG_GEO",
+  "outputDataFile": "./output/terrain_class_full_test/wg_geo_data.js",
+  "tilesDirName": "wg-tiles-europe-terrain-class-test",
+  "bordersDirName": "wg-borders-europe-terrain-class-test",
+  "provinceBordersDirName": "wg-province-borders-europe-terrain-class-test",
+  "unmappedLandDirName": "wg-unmapped-europe-terrain-class-test",
+  "assetsDir": "./output/terrain_class_full_test/library/local",
+  "attributionsFile": "./output/terrain_class_full_test/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Natural Earth admin-1 states/provinces — public domain — https://www.naturalearthdata.com/"
+}

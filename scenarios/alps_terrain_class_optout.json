@@ -1,0 +1,74 @@
+{
+  "name": "Alps terrain-classification opt-out regression check (throwaway, not for production)",
+  "description": "Identical to alps_terrain_class_smoketest.json but WITHOUT config.terrainClassification -- proves the classifier's presence in build_geo_tiles.js/lib/terrain-classification.js has zero effect on a scenario that doesn't opt in (terrainRules-only behavior must be byte-identical to before this feature existed).",
+  "geoJsonUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+  "bboxClip": {
+    "minLon": 5,
+    "maxLon": 17,
+    "minLat": 44,
+    "maxLat": 49
+  },
+  "meshClipBounds": {
+    "minX": -80,
+    "maxX": 80,
+    "minZ": -80,
+    "maxZ": 80
+  },
+  "dissolveSmallRegions": {
+    "countryField": "iso_a2",
+    "groupByField": "region",
+    "microstateThresholdKm2": 3000,
+    "degenerateGroupMinShareOfArea": 0.7,
+    "excludeCountries": ["-99", "-1"],
+    "countryAreaKm2": {
+      "IT": 301340,
+      "AT": 83871,
+      "CH": 41285,
+      "SI": 20273,
+      "LI": 160,
+      "DE": 357114
+    }
+  },
+  "projection": "EPSG:3035",
+  "metersPerUnit": 8000,
+  "tilesPerRegion": 1,
+  "minPolygonAreaUnits": 0.5,
+  "provinceSizing": {
+    "targetAreaKm2": 2500
+  },
+  "targetStateAreaKm2": 5140,
+  "regionNameField": "name",
+  "regionIdField": "adm1_code",
+  "defaultTerrainType": "plains",
+  "terrainRules": [
+    { "boroField": "iso_a2", "boroExact": "AT", "terrainType": "hills" }
+  ],
+  "expandM": 0.025,
+  "borderWidth": 0.25,
+  "maxBorderEdgeLengthUnits": 50,
+  "seaData": {
+    "marineUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson",
+    "minSeaRegionAreaUnits": 8,
+    "tileSizeMultiplier": 4
+  },
+  "admin0Countries": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "overrides": {},
+    "stateMode": { "default": "subdivide", "perCountry": {} }
+  },
+  "cityVp": {
+    "populatedPlacesUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+    "outputFile": "./output/terrain_class_optout/wg_city_vp.js",
+    "capitalsOutputFile": "./output/terrain_class_optout/wg_city_capitals.js"
+  },
+  "outputDataVar": "WG_GEO",
+  "outputDataFile": "./output/terrain_class_optout/wg_geo_data.js",
+  "tilesDirName": "wg-tiles-alps-optout",
+  "bordersDirName": "wg-borders-alps-optout",
+  "provinceBordersDirName": "wg-province-borders-alps-optout",
+  "unmappedLandDirName": "wg-unmapped-alps-optout",
+  "assetsDir": "./output/terrain_class_optout/library/local",
+  "attributionsFile": "./output/terrain_class_optout/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Natural Earth admin-1 states/provinces — public domain — https://www.naturalearthdata.com/"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "World Countries",
+  "description": "Natural Earth 1:110m country polygons as regions; 3 Voronoi sub-tiles each. Microstates below 0.1 sq° are excluded.",
+
+  "geoJsonUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+
+  "projection": "WGS84",
+  "metersPerUnit": 1,
+
+  "tilesPerRegion": 3,
+  "minPolygonAreaUnits": 0.1,
+
+  "regionNameField": "ADMIN",
+  "regionIdField":   "ADMIN",
+
+  "defaultTerrainType": "plains",
+
+  "terrainRules": [
+    { "boroField": "SUBREGION", "boroExact": "Middle Africa",         "terrainType": "forest" },
+    { "boroField": "SUBREGION", "boroExact": "Western Africa",        "terrainType": "plains" },
+    { "boroField": "SUBREGION", "boroExact": "Northern Africa",       "terrainType": "plains" },
+    { "boroField": "CONTINENT", "boroExact": "South America",         "terrainType": "forest" },
+    { "boroField": "SUBREGION", "boroExact": "Northern Europe",       "terrainType": "forest" },
+    { "boroField": "SUBREGION", "boroExact": "Eastern Europe",        "terrainType": "forest" },
+    { "boroField": "SUBREGION", "boroExact": "Central Asia",          "terrainType": "hills"  },
+    { "boroField": "SUBREGION", "boroExact": "Western Asia",          "terrainType": "hills"  },
+    { "boroField": "SUBREGION", "boroExact": "Southern Asia",         "terrainType": "plains" },
+    { "boroField": "CONTINENT", "boroExact": "Oceania",               "terrainType": "plains" }
+  ],
+
+  "borderWidth": 0.15,
+
+  "outputDataVar":  "WG_GEO",
+  "outputDataFile": "./output/world_countries/wg_geo_data.js",
+
+  "tilesDirName":   "wg-tiles-world",
+  "bordersDirName": "wg-borders-world",
+
+  "assetsDir": "./output/world_countries/library/local",
+  "attributionsFile": "./output/world_countries/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Natural Earth 1:110m admin-0 country boundaries — public domain (https://www.naturalearthdata.com/)"
+}

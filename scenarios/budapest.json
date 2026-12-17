@@ -1,0 +1,37 @@
+{
+  "name": "Budapest Districts",
+  "description": "Budapest 23 kerületek as regions; Voronoi sub-tiles within each. Source: OpenStreetMap via OSM Polygon Service (ODbL 1.0).",
+
+  "geoJsonFile": "./scenarios/budapest_districts.geojson",
+
+  "projection": "EPSG:32634",
+
+  "metersPerUnit": 100,
+
+  "tilesPerRegion": 3,
+
+  "regionNameField": "name",
+  "regionIdField":   "ref",
+
+  "defaultTerrainType": "urban",
+
+  "terrainRules": [
+    { "boroField": "ref", "boroExact": "2",  "tileIndexOp": "last",  "terrainType": "hills"  },
+    { "boroField": "ref", "boroExact": "12", "tileIndexOp": "last",  "terrainType": "hills"  },
+    { "boroField": "ref", "boroExact": "11", "tileIndexOp": "last",  "terrainType": "hills"  },
+    { "boroField": "ref", "boroExact": "3",  "tileIndexOp": "last",  "terrainType": "forest" },
+    { "boroField": "ref", "boroExact": "16", "tileIndexOp": "last",  "terrainType": "plains" },
+    { "boroField": "ref", "boroExact": "17", "tileIndexOp": "last",  "terrainType": "plains" },
+    { "boroField": "ref", "boroExact": "18", "tileIndexOp": "last",  "terrainType": "plains" }
+  ],
+
+  "borderWidth": 0.10,
+
+  "outputDataVar":  "WG_GEO",
+  "outputDataFile": "./output/budapest/wg_geo_data.js",
+
+  "assetsDir": "./output/budapest/library/local",
+  "attributionsFile": "./output/budapest/ATTRIBUTIONS.md",
+  "assetPathPrefix": "library/local/",
+  "dataSourceCredit": "Budapest district boundaries — © OpenStreetMap contributors — ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+}
