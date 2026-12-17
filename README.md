@@ -1,7 +1,7 @@
 # geo-tile-mapgen
 
 Engine-agnostic GeoJSON → tile/border mesh build pipeline for grand-strategy maps.
-
+![Example of Pipeline Product](screenshots/example.png)
 Feeds a scenario config (a bounding box, a data source, and a set of tunables) through a
 pipeline that fetches real-world geographic data (Natural Earth admin boundaries, marine
 polygons, GeoNames populated places, NOAA ETOPO elevation, ESA WorldCover land cover) and
